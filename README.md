@@ -66,6 +66,7 @@ Everything core stays **100% free with zero ads and no login required**:
 
 ## Guides & References
 
+- [Comparison: Readwright vs EPUBReader vs Beautiful Epub Reader vs Calibre (2026)](docs/comparison-epub-readers.md)
 - [Reading Local EPUB, MOBI, AZW3, FB2 & CBZ in Edge Without Ads](docs/edge-local-epub-guide.md)
 - [Local IndexedDB Bookshelf & Sentence-Level Read Aloud TTS](docs/read-aloud-tts-and-bookshelf.md)
 - [Web-to-EPUB 3 Clipping, Docs-to-Book & Kindle E-ink PDF Export](docs/web-to-epub-and-eink-pdf.md)
