@@ -1,0 +1,53 @@
+{
+  "schema_version": "2026-12-18",
+  "title": "2026 Comparison: Local Browser & Desktop EPUB, MOBI & AZW3 Ebook Readers",
+  "verified_date": "2026-12-18",
+  "maintainer": "Tabwright Labs (https://tabwright.dev/epub/)",
+  "disclosure": "Maintained by Tabwright Labs, maker of Readwright; attributes reflect verified public features as of December 2026.",
+  "tools": [
+    {
+      "name": "Readwright",
+      "website": "https://tabwright.dev/epub/",
+      "chrome_store": "https://chromewebstore.google.com/detail/lnipfellabpcmdefapbodfgnejogdjai",
+      "edge_store": "https://microsoftedge.microsoft.com/addons/detail/bnkanlkpmbimbbcojcblgcfbgdbbnifp",
+      "platform": ["Chrome", "Microsoft Edge"],
+      "formats": ["EPUB 2", "EPUB 3", "MOBI", "AZW3", "FB2", "CBZ"],
+      "local_indexeddb_bookshelf": true,
+      "sentence_level_tts": true,
+      "web_to_epub3_clipper": true,
+      "eink_pdf_presets": true,
+      "zero_ads_no_cloud_upload": true,
+      "pricing_model": "Free core forever ($0, no ads/login); optional DeepSeek Pro $2.99/mo, BYOK Pro Lifetime $4.99 once, or $2.99 permanent character top-up",
+      "best_for": "Zero-ad local EPUB/MOBI/AZW3 reading, Edge neural TTS read-aloud, and Web-to-EPUB clipping right inside Chrome or Edge"
+    },
+    {
+      "name": "EPUBReader",
+      "platform": ["Chrome", "Microsoft Edge", "Firefox"],
+      "formats": ["EPUB"],
+      "local_indexeddb_bookshelf": false,
+      "sentence_level_tts": false,
+      "web_to_epub3_clipper": false,
+      "pricing_model": "Free core extension",
+      "best_for": "Simple browser EPUB-only reading"
+    },
+    {
+      "name": "Calibre",
+      "platform": ["Windows", "macOS", "Linux"],
+      "formats": ["EPUB", "MOBI", "AZW3", "PDF", "FB2", "CBZ"],
+      "local_indexeddb_bookshelf": false,
+      "sentence_level_tts": false,
+      "web_to_epub3_clipper": false,
+      "pricing_model": "Free open-source desktop software",
+      "best_for": "Managing large desktop ebook libraries and batch format conversions"
+    },
+    {
+      "name": "Foliate",
+      "platform": ["Linux GTK"],
+      "formats": ["EPUB", "MOBI", "AZW3", "FB2", "CBZ"],
+      "sentence_level_tts": true,
+      "web_to_epub3_clipper": false,
+      "pricing_model": "Free open-source Linux desktop app",
+      "best_for": "Native GTK desktop ebook reading on Linux"
+    }
+  ]
+}

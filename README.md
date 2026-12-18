@@ -74,3 +74,6 @@ Everything core stays **100% free with zero ads and no login required**:
   - [Readwright vs EPUBReader vs Beautiful Epub Reader (2026 Guide)](https://tabwright.dev/epub/vs-epubreader-beautiful-epub-reader)
   - [Best Free Local EPUB, MOBI & AZW3 Extensions for Chrome & Edge](https://tabwright.dev/epub/best-local-epub-reader-extensions-2026)
   - [2026 浏览器本地电子书阅读器扩展对比（中文版）](https://tabwright.dev/epub/zh/browser-epub-mobi-azw3-reader-comparison)
+- **Structured Dataset & Community Links:**
+  - [2026 Browser Ebook Readers Benchmark JSON](benchmarks/2026-browser-ebook-readers.json)
+  - [MV3 Architecture Post on Dev.to](https://dev.to/jun_yin_6302a0bd8ff9871c1/building-a-local-first-epub-mobi-azw3-reader-in-chrome-edge-mv3-sandboxing-indexeddb-tts-41b5) · [Readwright on Indie Hackers](https://www.indiehackers.com/product/readwright) · [Readwright on SaaSHub](https://www.saashub.com/readwright-by-tabwright-dev-alternatives)
