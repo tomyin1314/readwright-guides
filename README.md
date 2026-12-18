@@ -4,6 +4,7 @@
 
 - **Official Landing Page (EN):** https://tabwright.dev/epub/
 - **Official Landing Page (中文):** https://tabwright.dev/epub/zh/
+- **25-Second Demo Video (YouTube):** https://www.youtube.com/watch?v=w-SOPViJyWI
 - **Microsoft Edge Add-ons:** https://microsoftedge.microsoft.com/addons/detail/bnkanlkpmbimbbcojcblgcfbgdbbnifp
 - **Chrome Web Store:** https://chromewebstore.google.com/detail/lnipfellabpcmdefapbodfgnejogdjai
 - **Privacy Policy:** https://tabwright.dev/epub/privacy
@@ -76,4 +77,5 @@ Everything core stays **100% free with zero ads and no login required**:
   - [2026 浏览器本地电子书阅读器扩展对比（中文版）](https://tabwright.dev/epub/zh/browser-epub-mobi-azw3-reader-comparison)
 - **Structured Dataset & Community Links:**
   - [2026 Browser Ebook Readers Benchmark JSON](benchmarks/2026-browser-ebook-readers.json)
+  - [25-Second Demo Video on YouTube](https://www.youtube.com/watch?v=w-SOPViJyWI) · [Readwright Guides on LibHunt](https://www.libhunt.com/r/readwright-guides)
   - [MV3 Architecture Post on Dev.to](https://dev.to/jun_yin_6302a0bd8ff9871c1/building-a-local-first-epub-mobi-azw3-reader-in-chrome-edge-mv3-sandboxing-indexeddb-tts-41b5) · [Readwright on Indie Hackers](https://www.indiehackers.com/product/readwright) · [Readwright on SaaSHub](https://www.saashub.com/readwright-by-tabwright-dev-alternatives)
