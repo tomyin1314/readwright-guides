@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Offline EPUB Inspector &amp; Ebook Tools | Readwright</title>
+  <meta name="description" content="100% browser-local ebook utilities to inspect EPUB2 and EPUB3 metadata, audit broken TOC links and missing manifest images, and estimate CJK reading time.">
+  <link rel="canonical" href="https://tomyin1314.github.io/readwright-guides/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Free Offline EPUB Inspector &amp; Ebook Tools | Readwright">
+  <meta property="og:description" content="100% browser-local ebook utilities to inspect EPUB2 and EPUB3 metadata, audit broken TOC links and missing manifest images, and estimate CJK reading time.">
+  <meta property="og:url" content="https://tomyin1314.github.io/readwright-guides/tools/">
+  <link rel="stylesheet" href="./assets/readwright-tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Readwright Guides",
+            "item": "https://tomyin1314.github.io/readwright-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Offline EPUB & Ebook Tools",
+            "item": "https://tomyin1314.github.io/readwright-guides/tools/"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Readwright Free Offline EPUB & Ebook Inspection Utilities",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/readwright-guides/tools/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright Labs",
+          "url": "https://tabwright.dev/epub/"
+        },
+        "featureList": [
+          "Parses EPUB2 and EPUB3 binary archives 100% in browser memory using DecompressionStream",
+          "Extracts Dublin Core metadata, cover image dimensions, and per-chapter Latin + CJK reading time",
+          "Audits broken NCX and EPUB3 NAV TOC links, missing manifest assets, orphan files, and remote tracking pixels"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does this EPUB inspector upload my unreleased manuscript or personal ebook to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Your .epub binary is unpacked directly in local browser RAM using Web Streams DecompressionStream('deflate-raw'). Zero bytes leave your device, making it safe for pre-publication manuscripts, enterprise manuals, and personal libraries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are bilingual English and Chinese/Japanese/Korean (CJK) word counts calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Whitespace-only word counters miscount whole paragraphs of Chinese or Japanese prose as a single word. Our engine separates CJK ideographs (at a configurable 420 CPM default) from Latin/Cyrillic space-delimited words (230 WPM default) for accurate chapter-by-chapter reading times."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I read inspected EPUB, MOBI, AZW3, FB2, and CBZ books right inside Chrome or Edge?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Install Readwright (free, zero ads, no account) on Google Chrome or Microsoft Edge for two-up book spreads, sepia/dark paper themes, CJK vertical layout, local IndexedDB bookshelf tracking, and sentence-level Read-Aloud TTS."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% In-Memory Binary EPUB Unpacker &middot; 0 Manuscripts Uploaded</span>
+      <span>Built by <a href="https://tabwright.dev/epub/?utm_source=readwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Tabwright Labs (Readwright &amp; FolioLM)</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">RW</span>
+        <span>Readwright Tools</span>
+        <span class="brand-sub">Offline Ebook &amp; Publishing Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html" aria-current="page">All Tools</a>
+        <a href="./epub-metadata-toc-word-count-inspector.html">EPUB Metadata &amp; TOC Inspector</a>
+        <a href="https://tomyin1314.github.io/readwright-guides/">Ebook Reader Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/readwright-guides/">Readwright Guides</a>
+      <span>/</span>
+      <span>Free Offline EPUB &amp; Ebook Tools</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">Indie Publishing &amp; Reader QA &middot; Zero Uploads</span>
+      <h1>Inspect EPUB Metadata, Broken TOC Links &amp; Bilingual Reading Time Locally</h1>
+      <p class="hero-lead">
+        Unpack and audit any <code>.epub</code> binary right inside your browser tab without installing Java or uploading private manuscripts. Verify OPF 2.0/3.0 metadata, cover pixel dimensions, manifest integrity, remote tracking leaks, and accurate Latin + CJK reading times.
+      </p>
+    </section>
+
+    <section class="tool-grid" aria-label="Available ebook tools">
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-pass">Featured Tool &middot; EPUB 2.0 &amp; 3.0 Binary Audit</span>
+          <h2><a href="./epub-metadata-toc-word-count-inspector.html">Offline EPUB2 / EPUB3 Metadata, Broken-TOC &amp; Reading-Time Inspector</a></h2>
+          <p>Drop any local <code>.epub</code> file—or test our built-in synthetic clean and flawed EPUB binaries in 1 click—for a complete structural, privacy, and word-count audit.</p>
+          <ul class="feature-list">
+            <li>Unpacks ZIP Central Directory (Stored &amp; Deflate) and inspects <code>container.xml</code> + <code>content.opf</code></li>
+            <li>Extracts Dublin Core metadata and parses real cover PNG/JPEG/GIF pixel dimensions</li>
+            <li>Audits EPUB2 <code>toc.ncx</code> &amp; EPUB3 <code>nav.xhtml</code> links, <code>#anchor</code> targets, and missing manifest files</li>
+            <li>Flags inline <code>&lt;script&gt;</code> tags, remote <code>http(s)</code> tracking pixels, and calculates EN + CJK reading time</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./epub-metadata-toc-word-count-inspector.html">Open Offline EPUB Inspector &rarr;</a>
+      </article>
+
+      <article class="tool-card">
+        <div>
+          <span class="badge badge-info">Browser Ebook Benchmarks &middot; 2026</span>
+          <h2><a href="https://tomyin1314.github.io/readwright-guides/">Local Browser Ebook Readers Compared: Readwright vs Calibre &amp; EPUBReader</a></h2>
+          <p>Explore our technical guides on local-first ebook rendering, iframe script sandboxing, Web-to-EPUB 3 clipping, and E-ink PDF generation:</p>
+          <ul class="feature-list">
+            <li>Reading EPUB, MOBI, AZW3, FB2 &amp; CBZ in Chrome and Microsoft Edge with zero ads</li>
+            <li>Sentence-level Read-Aloud TTS with neural Edge voices and IndexedDB progress</li>
+            <li>Bundling technical docs (MDN, VitePress, Docusaurus) into clean offline EPUB 3 books</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="https://tomyin1314.github.io/readwright-guides/">Read Ebook Guides &rarr;</a>
+      </article>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>Does this EPUB inspector upload my unreleased manuscript or personal ebook to a server?</h3>
+          <p>No. Every byte of your <code>.epub</code> archive is parsed locally in browser memory via native <code>DecompressionStream('deflate-raw')</code>. Nothing is transmitted over the network.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How are bilingual English and Chinese/Japanese/Korean (CJK) word counts calculated?</h3>
+          <p>Standard space-delimited word counters treat an entire Chinese paragraph as 1 word. Our inspector counts CJK characters separately from Latin words so pure English, pure CJK, and mixed bilingual technical ebooks all get realistic reading-time estimates.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I read inspected EPUB, MOBI, AZW3, FB2, and CBZ books right inside Chrome or Edge?</h3>
+          <p>Yes—install <strong>Readwright</strong> (100% free core reader, zero ads, no login) to open local ebooks with two-up book spreads, paper themes, CJK vertical typography, highlights, and sentence-by-sentence Read-Aloud TTS.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="Readwright and FolioLM flywheel callout">
+      <h2>Read Local EPUBs Distraction-Free &amp; Build Clean Research EPUBs From NotebookLM</h2>
+      <p>
+        Verified your EPUB file? Open it immediately in <strong>Readwright</strong> for distraction-free paginated reading in Chrome &amp; Edge, or use <strong>FolioLM Exporter</strong> to turn NotebookLM research notebooks into structured Markdown, PDF, and EPUB books.
+      </p>
+      <div class="flywheel-dual-grid">
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-pass">Free Forever Core &middot; Zero Ads</span>
+            <h3>Readwright — Local EPUB, MOBI &amp; AZW3 Reader</h3>
+            <p>Two-up book pagination, sepia/dark themes, CJK vertical text, sentence-level Read-Aloud TTS, Web-to-EPUB 3 bundler, and a private on-device IndexedDB bookshelf.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-primary" href="https://tabwright.dev/epub/?utm_source=readwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Install Readwright Free</a>
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/lnipfellabpcmdefapbodfgnejogdjai">Chrome Store</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/bnkanlkpmbimbbcojcblgcfbgdbbnifp">Edge Add-ons</a>
+          </div>
+        </div>
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-info">NotebookLM &rarr; Markdown / PDF / EPUB</span>
+            <h3>FolioLM Exporter — Research Publishing Workflow</h3>
+            <p>Compile Google NotebookLM study guides, cited chat threads, and research syntheses into clean Markdown, Word, print-ready PDF, and offline EPUB workflows in 1 click.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-success" href="https://foliolm.tabwright.dev/?utm_source=readwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Explore FolioLM Exporter &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright Labs &middot; <a href="https://tabwright.dev/epub/">Readwright</a> &middot; <a href="https://foliolm.tabwright.dev/">FolioLM</a> &middot; <a href="https://tabwright.dev/">Tabwright</a> &middot; <a href="https://tabwright.dev/tables/">Tablewright</a> &middot; <a href="https://sheetledger.tabwright.dev/">SheetLedger</a></div>
+      <div>
+        <a href="../sitemap.xml">Sitemap</a> &middot;
+        <a href="https://tomyin1314.github.io/readwright-guides/">Readwright Guides</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

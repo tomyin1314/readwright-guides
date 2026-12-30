@@ -79,3 +79,11 @@ Everything core stays **100% free with zero ads and no login required**:
   - [2026 Browser Ebook Readers Benchmark JSON](benchmarks/2026-browser-ebook-readers.json)
   - [25-Second Demo Video on YouTube](https://www.youtube.com/watch?v=w-SOPViJyWI) · [Readwright Guides on LibHunt](https://www.libhunt.com/r/readwright-guides)
   - [MV3 Architecture Post on Dev.to](https://dev.to/jun_yin_6302a0bd8ff9871c1/building-a-local-first-epub-mobi-azw3-reader-in-chrome-edge-mv3-sandboxing-indexeddb-tts-41b5) · [Readwright on Indie Hackers](https://www.indiehackers.com/product/readwright) · [Readwright on SaaSHub](https://www.saashub.com/readwright-by-tabwright-dev-alternatives)
+
+---
+
+## Free Offline EPUB & Ebook Publishing Micro-Tools (0 Manuscripts Uploaded)
+
+- **[All Free Offline EPUB & Ebook Tools Hub](https://tomyin1314.github.io/readwright-guides/tools/)**
+- **[Offline EPUB2 / EPUB3 Metadata, Broken-TOC & Reading-Time Inspector](https://tomyin1314.github.io/readwright-guides/tools/epub-metadata-toc-word-count-inspector.html)** — unpacks .epub ZIP archives 100% in browser RAM (DecompressionStream), inspects OPF Dublin Core metadata & cover dimensions, audits missing manifest assets, broken 	oc.ncx / 
+av.xhtml links, and remote tracking pixels, and estimates bilingual English + CJK reading time.

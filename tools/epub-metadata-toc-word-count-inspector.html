@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline EPUB Metadata, Broken-TOC &amp; Word Count Inspector</title>
+  <meta name="description" content="Inspect EPUB2 and EPUB3 files locally in your browser: check Dublin Core metadata, broken TOC links, missing manifest assets, word count, and reading time.">
+  <link rel="canonical" href="https://tomyin1314.github.io/readwright-guides/tools/epub-metadata-toc-word-count-inspector.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Offline EPUB Metadata, Broken-TOC &amp; Word Count Inspector">
+  <meta property="og:description" content="Inspect EPUB2 and EPUB3 files locally in your browser: check Dublin Core metadata, broken TOC links, missing manifest assets, word count, and reading time.">
+  <meta property="og:url" content="https://tomyin1314.github.io/readwright-guides/tools/epub-metadata-toc-word-count-inspector.html">
+  <link rel="stylesheet" href="./assets/readwright-tools.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Readwright Guides",
+            "item": "https://tomyin1314.github.io/readwright-guides/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Free Offline EPUB & Ebook Tools",
+            "item": "https://tomyin1314.github.io/readwright-guides/tools/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Offline EPUB Metadata, Broken-TOC & Word Count Inspector",
+            "item": "https://tomyin1314.github.io/readwright-guides/tools/epub-metadata-toc-word-count-inspector.html"
+          }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Offline EPUB2 / EPUB3 Metadata, Broken-TOC & Reading-Time Inspector",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any (Browser-Local HTML5 / Offline)",
+        "url": "https://tomyin1314.github.io/readwright-guides/tools/epub-metadata-toc-word-count-inspector.html",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Tabwright Labs",
+          "url": "https://tabwright.dev/epub/"
+        },
+        "featureList": [
+          "100% browser-local ZIP Central Directory + Deflate unpacker for binary .epub files",
+          "Extracts OPF 2.0/3.0 Dublin Core metadata and PNG/JPEG/GIF cover image pixel dimensions",
+          "Cross-checks OPF <manifest> against ZIP entries to catch missing images and orphan draft files",
+          "Audits EPUB2 toc.ncx and EPUB3 nav.xhtml TOC targets, #anchor fragments, inline <script>, and remote tracking pixels",
+          "Computes per-chapter and full-book Latin word count, CJK character count, and configurable reading time"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What causes broken TOC links or missing images in self-published EPUB files?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Export converters and manual ZIP edits frequently rename or delete an XHTML chapter or figure without updating nav.xhtml, toc.ncx, or content.opf. Ebook stores like Kindle Direct Publishing and Apple Books reject packages with unresolved manifest hrefs or broken #anchor targets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does the inspector flag remote http:// or https:// images inside an EPUB?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "EPUB containers are designed for self-contained offline reading. Remote <img src='http...'> tags often originate from copy-pasted newsletter tracking pixels that phone home whenever a reader opens Chapter 1, violating reader privacy and failing EPUB store validation."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test the inspector right now if I do not have an .epub file on my computer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Click 'Load Sample Clean Bilingual EPUB' or 'Load Sample Flawed Indie EPUB3' above to synthesize a real standards-compliant binary .epub archive in browser RAM, run the full audit, and even download the sample .epub to open in Readwright."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="trust-strip">
+    <div class="trust-strip-inner">
+      <span class="trust-pill">&#9679; 100% Local Binary .EPUB Inspector &middot; 0 Bytes Uploaded</span>
+      <span>Built by <a href="https://tabwright.dev/epub/?utm_source=readwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Tabwright Labs (Readwright &amp; FolioLM)</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="./index.html">
+        <span class="brand-badge">RW</span>
+        <span>Readwright Tools</span>
+        <span class="brand-sub">Offline Ebook &amp; Publishing Utilities</span>
+      </a>
+      <nav class="site-nav" aria-label="Micro-tools navigation">
+        <a href="./index.html">All Tools</a>
+        <a href="./epub-metadata-toc-word-count-inspector.html" aria-current="page">EPUB Metadata &amp; TOC Inspector</a>
+        <a href="https://tomyin1314.github.io/readwright-guides/">Ebook Reader Guides</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="https://tomyin1314.github.io/readwright-guides/">Readwright Guides</a>
+      <span>/</span>
+      <a href="./index.html">Free Offline EPUB &amp; Ebook Tools</a>
+      <span>/</span>
+      <span>EPUB Metadata, TOC &amp; Reading-Time Inspector</span>
+    </nav>
+
+    <section class="hero">
+      <span class="eyebrow">EPUB 2.0 &amp; EPUB 3.0 Preflight + Bilingual Word Counter</span>
+      <h1>Offline EPUB Metadata, Broken-TOC &amp; Reading-Time Inspector</h1>
+      <p class="hero-lead">
+        Drop any <code>.epub</code> file to unpack its ZIP Central Directory and OPF package 100% in browser RAM. Audit Dublin Core metadata, cover dimensions, missing <code>&lt;manifest&gt;</code> assets, broken <code>nav.xhtml</code> / <code>toc.ncx</code> links, remote tracking pixels, and exact Latin + CJK chapter reading times.
+      </p>
+    </section>
+
+    <section class="card" aria-labelledby="epub-input-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="epub-input-heading">1. Drop Local .EPUB File or Generate Synthetic Sample Binary</h2>
+        <div class="toolbar" style="margin-bottom:0;">
+          <button type="button" class="btn btn-sample" id="btn-sample-flawed">Load Sample Flawed Indie EPUB3</button>
+          <button type="button" class="btn btn-sample" id="btn-sample-clean">Load Sample Clean Bilingual EPUB3</button>
+        </div>
+      </div>
+
+      <div class="dropzone" id="epub-dropzone">
+        <p><strong>Drag &amp; drop a local <code>.epub</code> ebook file here</strong>, or browse from disk (<code>0</code> bytes uploaded &mdash; unpacked in browser memory)</p>
+        <input type="file" id="epub-file-input" accept=".epub,application/epub+zip">
+      </div>
+
+      <div class="controls-grid">
+        <div class="field-group">
+          <label for="input-latin-wpm">English / Latin Reading Speed (WPM)</label>
+          <input type="number" id="input-latin-wpm" value="230" min="60" max="1000">
+        </div>
+        <div class="field-group">
+          <label for="input-cjk-cpm">Chinese / Japanese / Korean Speed (CPM)</label>
+          <input type="number" id="input-cjk-cpm" value="420" min="100" max="1500">
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-bottom:0;">
+        <button type="button" class="btn btn-primary" id="btn-rerun">Re-Calculate Audit &amp; Reading Time</button>
+        <button type="button" class="btn btn-success" id="btn-dl-md" disabled>Download Audit Report (.md)</button>
+        <button type="button" class="btn btn-secondary" id="btn-dl-json" disabled>Download Structured JSON Report (.json)</button>
+        <button type="button" class="btn btn-secondary" id="btn-dl-sample-epub" disabled>Download Current Sample (.epub)</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="epub-meta-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="epub-meta-heading">2. Package Summary, Dublin Core Metadata &amp; Integrity Findings</h2>
+        <span class="badge badge-pass" id="epub-status-badge">Ready</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">EPUB Version</div>
+          <div class="stat-value" id="stat-version">&mdash;</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Estimated Read Time</div>
+          <div class="stat-value" id="stat-readtime">&mdash;</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Latin Words / CJK</div>
+          <div class="stat-value" id="stat-words">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">TOC Links (Broken)</div>
+          <div class="stat-value" id="stat-toc">0 (0)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Errors / Warnings</div>
+          <div class="stat-value" id="stat-issues">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="meta-kv-grid" id="meta-kv-grid"></div>
+
+      <div id="issues-container"></div>
+    </section>
+
+    <section class="card" aria-labelledby="epub-chapters-heading">
+      <div class="card-header">
+        <h2 class="card-title" id="epub-chapters-heading">3. Spine Reading Order, Word Count &amp; Chapter Diagnostics</h2>
+        <span class="badge badge-info" id="chapters-badge">0 Chapters</span>
+      </div>
+      <div class="table-wrap" style="margin-bottom:1.25rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Chapter Title</th>
+              <th>Archive Path</th>
+              <th class="num">Latin Words</th>
+              <th class="num">CJK Chars</th>
+              <th class="num">Est. Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="chapters-tbody">
+            <tr><td colspan="7" style="color:var(--ink-muted);">Load a sample or drop an .epub file to view per-chapter word counts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin:0 0 0.65rem;font-size:1rem;">Table of Contents Link Verification (<span id="toc-format-label">NONE</span>)</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Depth</th>
+              <th>TOC Label</th>
+              <th>Raw Target Href</th>
+              <th>Resolved ZIP File</th>
+              <th>Link Check</th>
+            </tr>
+          </thead>
+          <tbody id="toc-tbody">
+            <tr><td colspan="5" style="color:var(--ink-muted);">No TOC inspected yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="prose-section" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">EPUB Structure, Privacy Leak &amp; Reading-Time FAQ</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3>What causes broken TOC links or missing images in self-published EPUB files?</h3>
+          <p>Markdown-to-EPUB scripts and manual chapter edits frequently delete or rename an XHTML chapter or diagram without updating <code>nav.xhtml</code>, <code>toc.ncx</code>, or <code>content.opf</code>. Catching broken <code>#fragment</code> anchors and missing manifest assets locally saves hours of store rejection loops.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does the inspector flag remote http:// or https:// images inside an EPUB?</h3>
+          <p>EPUB books should render 100% offline. Remote <code>&lt;img src="http..."&gt;</code> tags are frequently accidental web-clipper tracking pixels that ping third-party servers with your IP address every time you open the book—and are blocked by sandboxed readers like <strong>Readwright</strong>.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I test the inspector right now if I do not have an .epub file on my computer?</h3>
+          <p>Yes! Both sample buttons synthesize real binary <code>.epub</code> archives (using Stored <code>mimetype</code> + Deflate-compressed OPF/XHTML entries) directly in your browser. You can even click <strong>Download Current Sample (.epub)</strong> to test opening them in your desktop or browser reader.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="conversion-callout" aria-label="Readwright and FolioLM Exporter callout">
+      <h2>Open Your EPUB in Readwright or Publish Clean Research Books With FolioLM</h2>
+      <p>
+        Want a fast, ad-free, sandboxed browser reader with CJK typography and sentence-level Read-Aloud TTS? Install <strong>Readwright</strong> free on Chrome or Edge &mdash; and pair it with <strong>FolioLM Exporter</strong> to convert Google NotebookLM syntheses into clean Markdown, PDF, and EPUB workflows.
+      </p>
+      <div class="flywheel-dual-grid">
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-pass">Chrome &amp; Edge MV3 &middot; Zero Ads</span>
+            <h3>Readwright — Local EPUB, MOBI, AZW3, FB2 &amp; CBZ Reader</h3>
+            <p>Paginated two-up spreads, sepia/dark paper themes, CJK vertical layout, IndexedDB local bookshelf with remaining reading-time tracking, and Edge neural Read-Aloud TTS.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-primary" href="https://tabwright.dev/epub/?utm_source=readwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Install Readwright Free</a>
+            <a class="btn btn-secondary" href="https://chromewebstore.google.com/detail/lnipfellabpcmdefapbodfgnejogdjai">Chrome Store</a>
+            <a class="btn btn-secondary" href="https://microsoftedge.microsoft.com/addons/detail/bnkanlkpmbimbbcojcblgcfbgdbbnifp">Edge Add-ons</a>
+          </div>
+        </div>
+        <div class="flywheel-mini-card">
+          <div>
+            <span class="badge badge-info">NotebookLM Research &rarr; EPUB / PDF / MD</span>
+            <h3>FolioLM Exporter — Turn Research Notes Into Books</h3>
+            <p>Export Google NotebookLM briefings, cited Q&amp;A threads, and research notebooks directly into structured Markdown, Obsidian vaults, Word, PDF, and offline EPUB workflows.</p>
+          </div>
+          <div class="conversion-actions">
+            <a class="btn btn-success" href="https://foliolm.tabwright.dev/?utm_source=readwright_guides&amp;utm_medium=free_microtool&amp;utm_campaign=flywheel_2027">Get FolioLM Exporter &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>&copy; 2026&ndash;2027 Tabwright Labs &middot; <a href="https://tabwright.dev/epub/">Readwright</a> &middot; <a href="https://foliolm.tabwright.dev/">FolioLM</a> &middot; <a href="https://tabwright.dev/">Tabwright</a> &middot; <a href="https://tabwright.dev/tables/">Tablewright</a> &middot; <a href="https://sheetledger.tabwright.dev/">SheetLedger</a></div>
+      <div>
+        <a href="./index.html">All Tools</a> &middot;
+        <a href="../sitemap.xml">Sitemap</a> &middot;
+        <a href="https://tomyin1314.github.io/readwright-guides/">Readwright Guides</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      inspectEpubBytes,
+      buildSampleEpubBytes,
+      formatEpubReportMarkdown,
+    } from './assets/epub-inspector-engine.mjs';
+
+    const wpmInput = document.getElementById('input-latin-wpm');
+    const cpmInput = document.getElementById('input-cjk-cpm');
+    const btnRerun = document.getElementById('btn-rerun');
+    const btnDlMd = document.getElementById('btn-dl-md');
+    const btnDlJson = document.getElementById('btn-dl-json');
+    const btnDlSample = document.getElementById('btn-dl-sample-epub');
+    const fileInput = document.getElementById('epub-file-input');
+    const dropzone = document.getElementById('epub-dropzone');
+
+    let currentBytes = null;
+    let currentFileName = 'sample.epub';
+    let isSyntheticSample = false;
+    let latestReport = null;
+
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    async function runInspection() {
+      if (!currentBytes) return;
+      const issuesBox = document.getElementById('issues-container');
+
+      try {
+        latestReport = await inspectEpubBytes(currentBytes, {
+          latinWpm: Number(wpmInput.value) || 230,
+          cjkCpm: Number(cpmInput.value) || 420,
+        });
+      } catch (err) {
+        issuesBox.replaceChildren(makeEl('div', 'alert-banner alert-error', `EPUB unpack error: ${err.message}`));
+        return;
+      }
+
+      const r = latestReport;
+      const rs = r.readingStats;
+      document.getElementById('stat-version').textContent = `EPUB ${r.epubVersion}`;
+      document.getElementById('stat-readtime').textContent = rs.formattedReadingTime;
+      document.getElementById('stat-words').textContent = `${rs.totalLatinWords.toLocaleString('en-US')} / ${rs.totalCjkChars.toLocaleString('en-US')}`;
+      document.getElementById('stat-toc').textContent = `${r.toc.totalLinks} (${r.toc.brokenLinks})`;
+      document.getElementById('stat-issues').textContent = `${r.summary.errorCount} / ${r.summary.warningCount}`;
+
+      const badge = document.getElementById('epub-status-badge');
+      if (r.summary.errorCount > 0) {
+        badge.className = 'badge badge-error';
+        badge.textContent = `${r.summary.errorCount} Error(s) · ${r.summary.warningCount} Warning(s)`;
+      } else if (r.summary.warningCount > 0) {
+        badge.className = 'badge badge-warn';
+        badge.textContent = `Valid Structure · ${r.summary.warningCount} Warning(s)`;
+      } else {
+        badge.className = 'badge badge-pass';
+        badge.textContent = '100% Clean EPUB Audit';
+      }
+
+      const md = r.metadata;
+      const cov = r.cover;
+      const coverLabel = cov.present
+        ? `${cov.width && cov.height ? `${cov.width}×${cov.height} ${cov.format}` : cov.mediaType} (${(cov.byteLength / 1024).toFixed(1)} KB)`
+        : 'Missing / Not Declared';
+
+      const kvPairs = [
+        ['File & Size', `${currentFileName} (${(r.archiveBytes / 1024).toFixed(1)} KB · ${r.zipEntryCount} ZIP files)`],
+        ['Title (dc:title)', md.title || '(Missing)'],
+        ['Creator(s) (dc:creator)', (md.creators || []).join(', ') || '(None)'],
+        ['Language(s) (dc:language)', (md.allLanguages || []).join(', ') || '(Missing!)'],
+        ['Identifier (dc:identifier)', md.identifier || '(Missing)'],
+        ['Publisher & Modified', `${md.publisher || '—'} · ${md.modified || md.date || 'No timestamp'}`],
+        ['Cover Asset', coverLabel],
+        ['Manifest vs ZIP', `${r.manifestAudit.declaredCount} declared · ${r.manifestAudit.missingFiles.length} missing · ${r.manifestAudit.orphanZipFiles.length} orphan(s)`],
+      ];
+
+      const kvGrid = document.getElementById('meta-kv-grid');
+      kvGrid.replaceChildren();
+      for (const [k, v] of kvPairs) {
+        const card = makeEl('div', 'meta-kv-item');
+        card.appendChild(makeEl('div', 'meta-kv-label', k));
+        card.appendChild(makeEl('div', 'meta-kv-val', v));
+        kvGrid.appendChild(card);
+      }
+
+      issuesBox.replaceChildren();
+      if (r.issues.length === 0) {
+        issuesBox.appendChild(makeEl('div', 'alert-banner alert-pass', 'All checks passed: OCF mimetype valid, all manifest & TOC links resolved, cover image verified, and zero remote tracking resources found.'));
+      } else {
+        for (const iss of r.issues) {
+          const cls = iss.severity === 'error' ? 'alert-banner alert-error' : 'alert-banner alert-warn';
+          issuesBox.appendChild(makeEl('div', cls, `[${iss.severity.toUpperCase()}] ${iss.code}: ${iss.message}`));
+        }
+      }
+
+      document.getElementById('chapters-badge').textContent = `${rs.totalChapters} Spine Chapter(s)`;
+      const chTbody = document.getElementById('chapters-tbody');
+      chTbody.replaceChildren();
+      for (const ch of rs.chapters) {
+        const tr = makeEl('tr');
+        tr.appendChild(makeEl('td', 'mono', String(ch.index)));
+        tr.appendChild(makeEl('td', '', ch.title));
+        tr.appendChild(makeEl('td', 'mono', ch.zipPath));
+        tr.appendChild(makeEl('td', 'num', ch.latinWords.toLocaleString('en-US')));
+        tr.appendChild(makeEl('td', 'num', ch.cjkChars.toLocaleString('en-US')));
+        tr.appendChild(makeEl('td', 'num', ch.formattedTime));
+        const tdSt = makeEl('td');
+        tdSt.appendChild(
+          makeEl(
+            'span',
+            ch.issueCount > 0 ? 'badge badge-error' : 'badge badge-pass',
+            ch.issueCount > 0 ? `${ch.issueCount} Issue(s)` : 'OK'
+          )
+        );
+        tr.appendChild(tdSt);
+        chTbody.appendChild(tr);
+      }
+
+      document.getElementById('toc-format-label').textContent = r.toc.format;
+      const tocTbody = document.getElementById('toc-tbody');
+      tocTbody.replaceChildren();
+      for (const t of r.toc.entries) {
+        const tr = makeEl('tr');
+        tr.appendChild(makeEl('td', 'mono', `L${t.depth}`));
+        tr.appendChild(makeEl('td', '', t.label));
+        tr.appendChild(makeEl('td', 'mono', t.rawHref));
+        tr.appendChild(makeEl('td', 'mono', t.targetZipPath || '(External)'));
+        const tdSt = makeEl('td');
+        const ok = t.status === 'OK';
+        tdSt.appendChild(makeEl('span', ok ? 'badge badge-pass' : 'badge badge-error', t.status));
+        tr.appendChild(tdSt);
+        tocTbody.appendChild(tr);
+      }
+
+      btnDlMd.disabled = false;
+      btnDlJson.disabled = false;
+      btnDlSample.disabled = !isSyntheticSample;
+    }
+
+    function downloadBlob(data, mime, filename) {
+      const blob = new Blob([data], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('btn-sample-flawed').addEventListener('click', () => {
+      currentBytes = buildSampleEpubBytes('FLAWED_INDIE_EPUB3');
+      currentFileName = 'sample-flawed-indie-epub3.epub';
+      isSyntheticSample = true;
+      runInspection();
+    });
+
+    document.getElementById('btn-sample-clean').addEventListener('click', () => {
+      currentBytes = buildSampleEpubBytes('CLEAN_BILINGUAL');
+      currentFileName = 'sample-clean-bilingual-tech.epub';
+      isSyntheticSample = true;
+      runInspection();
+    });
+
+    btnRerun.addEventListener('click', runInspection);
+    wpmInput.addEventListener('change', runInspection);
+    cpmInput.addEventListener('change', runInspection);
+
+    btnDlMd.addEventListener('click', () => {
+      if (!latestReport) return;
+      const base = currentFileName.replace(/\.epub$/i, '');
+      downloadBlob(formatEpubReportMarkdown(latestReport, currentFileName), 'text/markdown;charset=utf-8', `${base}-audit-report.md`);
+    });
+
+    btnDlJson.addEventListener('click', () => {
+      if (!latestReport) return;
+      const base = currentFileName.replace(/\.epub$/i, '');
+      downloadBlob(JSON.stringify(latestReport, null, 2), 'application/json;charset=utf-8', `${base}-audit-report.json`);
+    });
+
+    btnDlSample.addEventListener('click', () => {
+      if (!currentBytes || !isSyntheticSample) return;
+      downloadBlob(currentBytes, 'application/epub+zip', currentFileName);
+    });
+
+    function handleFile(file) {
+      if (!file) return;
+      currentFileName = file.name || 'uploaded.epub';
+      isSyntheticSample = false;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (reader.result instanceof ArrayBuffer) {
+          currentBytes = new Uint8Array(reader.result);
+          runInspection();
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    fileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleFile(e.dataTransfer?.files?.[0]);
+    });
+
+    // Boot with the Flawed Indie EPUB3 sample so visitors immediately see real diagnostics
+    currentBytes = buildSampleEpubBytes('FLAWED_INDIE_EPUB3');
+    currentFileName = 'sample-flawed-indie-epub3.epub';
+    isSyntheticSample = true;
+    runInspection();
+  </script>
+</body>
+</html>
